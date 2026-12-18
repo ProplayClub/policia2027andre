@@ -206,6 +206,18 @@ input:focus,select:focus,textarea:focus{outline:1px solid #eee;outline-offset:0;
  .shell:not(.calendar-view)>.left-menu .month-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
  .shell:not(.calendar-view)>.left-menu .month-nav:before{display:none!important;content:none!important}
 }
+
+/* V21 — refinamento visual e limite do primeiro ciclo */
+.study-month .day.planned,.study-month .day.partial,.study-month .day.pending{background:#fff;border-color:#d9d9dd;color:#202023}
+.study-month .day.planned b,.study-month .day.partial b,.study-month .day.pending b,.study-month .day.planned .dn,.study-month .day.partial .dn,.study-month .day.pending .dn,.study-month .day.planned small,.study-month .day.partial small,.study-month .day.pending small{color:#202023}
+.study-month .day.partial,.study-month .day.pending{border-color:#e8bd36}
+.study-month .day.planned:hover,.study-month .day.partial:hover,.study-month .day.pending:hover{background:#fff;color:#202023}
+.evo-star{font-size:60px;right:-26px;top:24%}
+.evo-heading{margin-bottom:27px}
+@media(max-width:850px){
+ .evo-star{font-size:52px;right:-23px;top:24%}
+ .evo-heading{margin-bottom:24px}
+}
 </style><!--
 MIT License
 
@@ -283,7 +295,7 @@ function summaryBars(){let done=Object.values(state.sessions).filter(s=>s.date>=
 function calendar(){
  let d=parseDate(month+'-01'),first=(d.getDay()+6)%7,days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),cells=Array.from({length:first},()=>'<div aria-hidden="true"></div>');
  for(let i=1;i<=days;i++){
-  let dt=month+'-'+String(i).padStart(2,'0');if(dt<START){cells.push('<div aria-hidden="true"></div>');continue}let st=status(dt),ss=sess(dt),label=ss?'TREINO '+ss.plan.code:code(dt)==='rest'?'DESCANSO':code(dt)==='recess'?'RECESSO':'',mark=st==='done'?'':st==='partial'?'◐':st==='missed'?'×':st==='rescheduled'?'↪':st==='pending'?'!':'';
+  let dt=month+'-'+String(i).padStart(2,'0');if(dt<START){cells.push('<div aria-hidden="true"></div>');continue}if(dt>END)break;let st=status(dt),ss=sess(dt),label=ss?'TREINO '+ss.plan.code:code(dt)==='rest'?'DESCANSO':code(dt)==='recess'?'RECESSO':'',mark=st==='done'?'':st==='partial'?'◐':st==='missed'?'×':st==='rescheduled'?'↪':st==='pending'?'!':'';
   cells.push(`<button class="day ${st} ${selected===dt?'selected':''}" aria-label="${fmt(dt)} ${label} ${statuses[st]||''}" onclick="selectDay('${dt}')"><b>${i}</b><span class="dn">${label}</span>${mark?`<span class="day-mark" aria-hidden="true">${mark}</span>`:''}${special.includes(dt)?'<small>AJUSTE</small>':''}</button>`)
  }
  return `<section class="study-month"><h2>${(d.toLocaleDateString('pt-BR',{month:'long'}).toUpperCase()+' '+d.getFullYear())}</h2><div class="cal">${['SEG','TER','QUA','QUI','SEX','SÁB','DOM'].map(x=>`<div class="weekday">${x}</div>`).join('')}${cells.join('')}</div></section>`
