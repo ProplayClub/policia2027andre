@@ -1,0 +1,7 @@
+POLÍCIA 2027 — FUTURISTA V32 — ANDRÉ
+
+Atualização definitiva da V31 com conexão ao Firebase original policia-2027-70454, namespace policia2027 e armazenamento original V27.
+Publicar index.html e service-worker.js no repositório policia2027andre, mantendo os demais arquivos da V31.
+Não publicar backups JSON privados. Não alterar as regras do Firestore se as originais continuam vigentes. O arquivo firestore.rules é somente referência.
+Entre com a mesma conta Google, confira SINCRONIZADO e os dados. Registros locais feitos na edição de teste ficam separados e não são importados automaticamente. Exporte-os antes de atualizar se precisar preservá-los.
+Não limpe dados do navegador. A conexão real e o login devem ser conferidos no dispositivo após publicar.
